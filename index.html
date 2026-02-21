@@ -203,52 +203,47 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-      height: 72px;
+      height: 80px;
     }
 
     .nav-inner {
       max-width: var(--container);
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 40px;
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    /* Logo */
+    /* Logo — larger, matching the brand asset */
     .logo {
-      display: flex;
-      align-items: center;
-      font-size: 22px;
+      display: inline-flex;
+      align-items: baseline;
+      font-size: 28px;
       font-weight: 700;
       color: var(--navy);
-      letter-spacing: -0.5px;
-      gap: 0;
+      letter-spacing: -0.8px;
+      text-decoration: none;
     }
 
     .logo-text {
-      display: flex;
-      align-items: center;
+      display: inline;
     }
 
     .logo-o-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline;
     }
 
+    /* Dot — blue, baseline position (acts like the period in the brand logo) */
     .logo-dot {
       display: inline-block;
-      width: 7px;
-      height: 7px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--teal);
-      position: relative;
-      margin-left: 1px;
-      vertical-align: super;
-      font-size: 0;
+      background: var(--blue);         /* brand blue, not teal */
+      margin-left: 3px;
+      vertical-align: -2px;            /* sits at baseline like a period */
       animation: pulse-dot 2.5s ease-in-out infinite;
     }
 
@@ -271,25 +266,59 @@
       color: var(--navy);
     }
 
-    /* Book a Call button */
+    /* Nav CTA group — two pill buttons side by side (mirrors Loom) */
+    .nav-ctas {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Primary: blue pill — "Book a Call" */
     .btn-nav {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--navy);
+      background: var(--blue);
       color: var(--white);
       font-size: 14px;
       font-weight: 600;
-      padding: 10px 24px;
-      border-radius: var(--radius-sm);
+      padding: 10px 22px;
+      border-radius: 100px;
       border: none;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease, transform 0.2s ease,
+                  box-shadow 0.2s ease;
       white-space: nowrap;
     }
 
     .btn-nav:hover {
-      background: #1e293b;
+      background: var(--blue-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Secondary: light gray pill — "Try It Yourself" */
+    .btn-nav-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gray-100);
+      color: var(--gray-700);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 100px;
+      border: 1px solid var(--gray-200);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease,
+                  transform 0.2s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-nav-secondary:hover {
+      background: var(--gray-200);
+      color: var(--navy);
       transform: translateY(-1px);
     }
 
@@ -297,7 +326,7 @@
        SECTION 2: HERO
     ======================================================== */
     #hero {
-      padding-top: 160px;
+      padding-top: 168px;
       padding-bottom: 100px;
       text-align: center;
       position: relative;
@@ -1310,6 +1339,10 @@
         display: none;
       }
 
+      .btn-nav-secondary {
+        display: none;
+      }
+
       /* Hero */
       #hero {
         padding-top: 120px;
@@ -1405,9 +1438,10 @@
   ============================================================ -->
   <nav id="nav" role="navigation" aria-label="Main navigation">
     <div class="nav-inner">
-      <!-- Logo -->
+
+      <!-- Logo: "sempreo" + blue baseline dot (matches brand asset) -->
       <a href="#" class="logo" aria-label="Sempreo home">
-        <span class="logo-text">sempre</span><span>o</span><span class="logo-dot" aria-hidden="true"></span>
+        sempreo<span class="logo-dot" aria-hidden="true"></span>
       </a>
 
       <!-- Nav links -->
@@ -1418,8 +1452,12 @@
         <li><a href="#faq">FAQ</a></li>
       </ul>
 
-      <!-- CTA -->
-      <a href="#cta" class="btn-nav">Book a Call</a>
+      <!-- Dual CTAs — mirrors Loom's "Get Loom for free" + "Contact Sales" -->
+      <div class="nav-ctas">
+        <a href="#demo" class="btn-nav-secondary">Try It Yourself</a>
+        <a href="#cta" class="btn-nav">Book a Call</a>
+      </div>
+
     </div>
   </nav>
 
@@ -1930,7 +1968,7 @@
     <div class="footer-inner">
       <!-- Logo -->
       <a href="#" class="footer-logo" aria-label="Sempreo home">
-        sempre<span>o</span><span class="logo-dot" style="width:5px;height:5px;margin-left:1px;" aria-hidden="true"></span>
+        sempreo<span class="logo-dot" style="width:6px;height:6px;background:var(--blue);vertical-align:-1px;" aria-hidden="true"></span>
       </a>
 
       <!-- Links -->
