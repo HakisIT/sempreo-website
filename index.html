@@ -1905,7 +1905,7 @@
 
       <!-- Dual CTAs — mirrors Loom's "Get Loom for free" + "Contact Sales" -->
       <div class="nav-ctas">
-        <a href="#cta" class="btn-nav">Book a Call</a>
+        <a href="#" class="btn-nav" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book a Call</a>
         <a href="#demo" class="btn-nav-secondary">Try It Yourself</a>
       </div>
 
@@ -1943,7 +1943,7 @@
 
       <!-- CTAs -->
       <div class="hero-ctas">
-        <a href="#cta" class="btn-primary">
+        <a href="#" class="btn-primary" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
           Book a Call
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2293,7 +2293,7 @@
                   <!-- dashboard header row -->
                   <circle cx="29" cy="29" r="15" fill="#94a3b8"/>
                   <path d="M29 23V35M35 29L29 35L23 29" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="55" y="34" font-family="system-ui,sans-serif" font-size="10" fill="#334155">Call volume · last 7 days</text>
+                  <text x="55" y="34" font-family="system-ui,sans-serif" font-size="10" fill="#334155">Call report · last 7 days</text>
                   <text x="290" y="22" font-family="system-ui,sans-serif" font-size="9" fill="#64748b">+12% this week</text>
                   <text x="290" y="34" font-family="system-ui,sans-serif" font-size="9" fill="#2563EB" font-weight="600">↑ 284 calls</text>
                 </g>
@@ -2313,8 +2313,8 @@
               </svg>
             </div>
             <div class="feat-card-text">
-              <h3>Live Dashboard</h3>
-              <p>Every call logged, every transcript searchable. See exactly how many bookings your AI captured.</p>
+              <h3>Call Reports</h3>
+              <p>After every call, get a full report — transcript, outcome, and whether a booking was captured.</p>
             </div>
           </div>
         </article>
@@ -2533,7 +2533,7 @@
       </p>
 
       <div class="animate-on-scroll delay-3">
-        <a href="mailto:hello@sempreo.com" class="btn-primary btn-primary--large">
+        <a href="#" class="btn-primary btn-primary--large" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
           Book a Call
           <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2757,6 +2757,14 @@
       }
     }, { passive: true });
   </script>
+
+  <!-- Cal element-click embed code begins -->
+  <script type="text/javascript">
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "consultation", {origin:"https://app.cal.com"});
+    Cal.ns.consultation("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+  </script>
+  <!-- Cal element-click embed code ends -->
 
 </body>
 </html>
