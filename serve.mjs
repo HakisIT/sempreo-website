@@ -22,7 +22,7 @@ const mimeTypes = {
 };
 
 const server = createServer((req, res) => {
-  let urlPath = req.url.split('?')[0];
+  let urlPath = decodeURIComponent(req.url.split('?')[0]);
   let filePath = join(__dirname, urlPath === '/' ? 'index.html' : urlPath);
 
   if (!existsSync(filePath)) {
