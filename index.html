@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/jpeg" href="brand_assets/logo_short.png" />
   <title>Sempreo — AI Voice Agents for Premium Hotels</title>
   <meta name="description" content="Sempreo builds custom AI voice agents for premium European hotels. We answer every call, in every language, 24/7." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +43,7 @@
       --shadow-btn-blue-hover: 0 6px 24px rgba(37,99,235,0.35);
 
       --container: 1200px;
-      --section-pad: 120px;
+      --section-pad: 72px;
     }
 
     /* ========================================================
@@ -187,7 +188,7 @@
 
     .section-header {
       text-align: center;
-      margin-bottom: 72px;
+      margin-bottom: 48px;
     }
 
     /* ========================================================
@@ -531,24 +532,24 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--white);
-      color: var(--gray-700);
+      background: #e8edf2;
+      color: #1e293b;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 14px 28px;
       border-radius: 100px;
-      border: 1px solid var(--gray-200);
+      border: none;
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease,
-                  box-shadow 0.2s ease,
+      transition: background 0.2s ease, color 0.2s ease,
                   transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+      text-decoration: none;
     }
 
     .btn-secondary:hover {
-      border-color: var(--gray-300, #CBD5E1);
-      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      background: #d1d9e3;
       color: var(--navy);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .btn-secondary:active {
@@ -647,7 +648,7 @@
     ======================================================== */
     #trust-carousel {
       background: var(--white);
-      padding: 48px 0 56px;
+      padding: 32px 0 36px;
       border-top: 1px solid var(--gray-100);
       border-bottom: 1px solid var(--gray-100);
       overflow: hidden;
@@ -660,7 +661,7 @@
       text-transform: uppercase;
       color: var(--gray-500);
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 20px;
     }
 
     /* Track wrapper — clips the overflow, hosts gradient masks */
@@ -1746,7 +1747,7 @@
     ======================================================== */
     @media (max-width: 768px) {
       :root {
-        --section-pad: 80px;
+        --section-pad: 52px;
       }
 
       .container {
@@ -1949,12 +1950,7 @@
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <a href="#demo" class="btn-secondary">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M5.5 3.5l7 4.5-7 4.5V3.5z"/>
-          </svg>
-          Try It Yourself
-        </a>
+        <a href="#demo" class="btn-secondary">Try It Yourself</a>
       </div>
 
       <!-- Video placeholder -->
@@ -2114,7 +2110,7 @@
       <div class="section-header">
         <span class="section-label animate-on-scroll">How It Works</span>
         <h2 class="section-headline animate-on-scroll delay-1" id="hiw-headline">
-          Live in days, not months
+          Live in hours, not weeks
         </h2>
         <p class="section-subtitle centered animate-on-scroll delay-2">
           We handle everything. You don't configure software or manage AI. You just stop missing calls.
@@ -2159,7 +2155,7 @@
               </svg>
             </div>
             <h3 class="step-title">We launch and optimize</h3>
-            <p class="step-desc">We go live, monitor every call, and continuously improve the AI based on real conversations. You get a dashboard with full transparency.</p>
+            <p class="step-desc">We go live, monitor every call, and continuously improve the AI based on real conversations. You get reports with full transparency.</p>
           </div>
 
         </div>
@@ -2469,7 +2465,7 @@
             <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer-wrap">
-            <p class="faq-answer">Most hotels are live within 5–10 days. We handle everything: learning your property, training the AI, testing calls, and connecting to your phone system. No IT work required on your side.</p>
+            <p class="faq-answer">Most hotels are live within the first day. We handle everything: learning your property, training the AI, testing calls, and connecting to your phone system. No IT work required on your side.</p>
           </div>
         </div>
 
@@ -2509,7 +2505,7 @@
             <span class="faq-icon" aria-hidden="true">+</span>
           </button>
           <div class="faq-answer-wrap">
-            <p class="faq-answer">Pricing is custom based on your hotel's call volume, languages needed, and complexity. We'll give you a clear quote on our first call — no hidden fees, no long-term contracts required. Most hotels see ROI within the first month from captured bookings alone.</p>
+            <p class="faq-answer">Pricing is custom based on your hotel's needs, languages needed, and complexity. We'll give you a clear quote on our first call — no hidden fees, no long-term contracts required. Most hotels see ROI within the first month from captured bookings alone.</p>
           </div>
         </div>
 
@@ -2552,8 +2548,8 @@
   <footer id="footer">
     <div class="footer-inner">
       <!-- Logo -->
-      <a href="#" class="footer-logo" aria-label="Sempreo home">
-        sempreo<span class="logo-dot" style="width:6px;height:6px;background:var(--blue);vertical-align:-1px;" aria-hidden="true"></span>
+      <a href="#" class="logo" aria-label="Sempreo home">
+        sempreo<span class="logo-dot" aria-hidden="true"></span>
       </a>
 
       <!-- Links -->
@@ -2612,7 +2608,7 @@
           src: "hotel%20owners/Angelika-Schmid-Headshot-600x765.jpg",
         },
         {
-          quote: "Setup took 5 days. Five. I expected months of integration pain. The Sempreo team handled everything — they learned our property, our pricing, even how we greet guests. Remarkable.",
+          quote: "Setup took 5 hours. Five. I expected weeks of integration pain. The Sempreo team handled everything — they learned our property, our pricing, even how we greet guests. Remarkable.",
           name: "Thomas Huber",
           designation: "Director, Bergresort Seefeld, Tyrol",
           src: "hotel%20owners/David-Bowd-Salt-Hotels-BLLA-Events-Boutique-Hotel-Investment-Conference-Headshot.jpg",
