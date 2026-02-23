@@ -1920,6 +1920,68 @@
       font-weight: 400;
     }
 
+    /* "No credit card required." headline note in final CTA */
+    .cta-headline-note {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--gray-400);
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* "Prefer to talk first? Book a call" secondary link */
+    .cta-book-link {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--gray-500);
+      text-align: center;
+    }
+
+    .cta-book-link a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .cta-book-link a:hover { text-decoration: underline; }
+
+    /* Hero — "No credit card required" wrapper below primary button */
+    .hero-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-no-cc {
+      font-size: 13px;
+      color: var(--gray-400);
+      font-weight: 400;
+    }
+
+    /* Keep strong inside hero subtitle same color, slightly bolder */
+    .hero-subtitle strong {
+      font-weight: 600;
+      color: inherit;
+    }
+
+    /* Problem section — mid-page trial conversion link */
+    .problem-trial-link {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .problem-trial-link a {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      transition: text-decoration 0.15s ease;
+    }
+
+    .problem-trial-link a:hover { text-decoration: underline; }
+
     /* ========================================================
        SECTION 10: FOOTER
     ======================================================== */
@@ -2150,9 +2212,9 @@
         <li><a href="#faq">FAQ</a></li>
       </ul>
 
-      <!-- Dual CTAs — mirrors Loom's "Get Loom for free" + "Contact Sales" -->
+      <!-- Dual CTAs -->
       <div class="nav-ctas">
-        <a href="#" class="btn-nav" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book a Call</a>
+        <a href="#" class="btn-nav" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Start Free Trial</a>
         <a href="#demo" class="btn-nav-secondary">Try It Yourself</a>
       </div>
 
@@ -2185,18 +2247,21 @@
 
       <!-- Subtitle -->
       <p class="hero-subtitle">
-        Sempreo builds custom AI voice agents for premium hotels. We answer every call, in every language, 24/7 — so your front desk can focus on the guests in front of them.
+        Sempreo builds custom AI voice agents for premium hotels. We answer every call, in every language, 24/7. <strong>Try it free for 14 days.</strong>
       </p>
 
       <!-- CTAs -->
       <div class="hero-ctas">
-        <a href="#" class="btn-primary" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
-          Book a Call
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-        <a href="#demo" class="btn-secondary">Try It Yourself</a>
+        <div class="hero-cta-wrap">
+          <a href="#" class="btn-primary" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
+            Start Free Trial
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <p class="hero-no-cc">No credit card required</p>
+        </div>
+        <a href="#" class="btn-secondary" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book a Call</a>
       </div>
 
       <!-- Video placeholder -->
@@ -2341,6 +2406,10 @@
           <p class="problem-card-text">Based on industry booking data, each missed call puts an estimated €100–300 in direct revenue at risk.</p>
           <p class="problem-card-source">Source: Derived from Revinate 2024 + D-EDGE 2023</p>
         </div>
+      </div>
+
+      <div class="problem-trial-link animate-on-scroll delay-3">
+        <a href="#cta">Start your free trial today and stop losing these bookings →</a>
       </div>
 
     </div>
@@ -2635,7 +2704,7 @@
               </div>
               <div>
                 <h3>Live in 48 Hours</h3>
-                <p>From first call to live agent in under 48 hours. No hardware, no IT changes. You spend 30 minutes on onboarding — we handle everything else.</p>
+                <p>From first call to live agent in under 48 hours. No hardware, no IT changes. You spend 30 minutes on onboarding — we handle everything else. Your 14-day free trial starts the moment we go live.</p>
               </div>
             </div>
             <div class="feat-horiz-divider"></div>
@@ -2827,20 +2896,22 @@
 
       <span class="section-label animate-on-scroll">Get Started</span>
       <h2 class="section-headline animate-on-scroll delay-1" id="cta-headline">
-        Your guests are calling. Let's make sure someone always answers.
+        Try Sempreo free for 14 days.
       </h2>
+      <p class="cta-headline-note animate-on-scroll delay-1">No credit card required.</p>
       <p class="section-subtitle centered animate-on-scroll delay-2">
-        Book a 20-minute call with our team. We'll analyze your missed call rate and show you exactly how Sempreo would work for your hotel.
+        We'll build a custom AI voice agent for your hotel and you can test it with real guest calls for two weeks — completely free. If it doesn't work for you, just walk away.
       </p>
 
       <div class="animate-on-scroll delay-3">
         <a href="#" class="btn-primary btn-primary--large" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>
-          Book a Call
+          Start Free Trial
           <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </a>
-        <p class="cta-note">Free consultation · No commitment · Takes 20 minutes</p>
+        <p class="cta-note">14 days free · Full functionality · Cancel anytime</p>
+        <p class="cta-book-link">Prefer to talk first? <a href="#" data-cal-link="sepmreo/consultation" data-cal-namespace="consultation" data-cal-config='{"layout":"month_view","useSlotsViewOnSmallScreen":"true"}'>Book a call</a></p>
       </div>
 
     </div>
