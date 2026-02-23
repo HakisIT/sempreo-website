@@ -1238,10 +1238,11 @@
       border: 1px solid #f1f5f9;
     }
 
-    /* ---- Card 3: chart ---- */
+    /* ---- Card 3: calendar circle (same pattern as card 2) ---- */
     .feat-card--3 .feat-body {
       display: flex;
       flex-direction: column;
+      align-items: center;
       padding: 32px 28px;
     }
 
@@ -1409,6 +1410,243 @@
       padding: 3px 8px;
       box-shadow: 0 1px 3px rgba(15,23,42,0.06);
       white-space: nowrap;
+    }
+
+    /* Card 1 — smaller stat num for "24/7" */
+    .feat-stat-num--sm {
+      font-size: 40px;
+      letter-spacing: -1px;
+    }
+
+    /* Card 1 — small clock icon below oval */
+    .feat-stat-icon {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+    }
+
+    .feat-stat-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Card 1 — description paragraph */
+    .feat-card--1-desc {
+      font-size: 13px;
+      color: var(--gray-500);
+      line-height: 1.65;
+      text-align: center;
+      margin-top: 14px;
+      max-width: 210px;
+    }
+
+    /* Card 1 — tighten padding to accommodate extra text */
+    .feat-card--1 .feat-body {
+      padding: 32px 28px 32px;
+    }
+
+    /* ---- Card 5: metrics panel ---- */
+    .feat-split-right--metrics {
+      border: none;
+      border-left: 1px solid var(--gray-200);
+      border-radius: 0;
+      margin-top: 0;
+      padding: 32px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feat-metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 16px;
+      width: 100%;
+    }
+
+    .feat-metric-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .feat-metric-item--full {
+      grid-column: span 2;
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-100, #f1f5f9);
+    }
+
+    .feat-metric-val {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+
+    .feat-metric-val--green { color: #059669; }
+
+    .feat-metric-lbl {
+      font-size: 11px;
+      color: var(--gray-500);
+      line-height: 1.3;
+    }
+
+    /* ---- Card 6: full-width horizontal ---- */
+    .feat-card--6 { grid-column: span 6; }
+
+    .feat-body--horizontal {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .feat-horiz-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 36px 40px;
+      min-width: 300px;
+      max-width: 380px;
+      flex-shrink: 0;
+    }
+
+    .feat-horiz-left h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .feat-horiz-left p {
+      font-size: 14px;
+      color: var(--gray-500);
+      line-height: 1.7;
+    }
+
+    .feat-icon-ring--teal {
+      border-color: rgba(6, 182, 212, 0.25);
+      background: rgba(6, 182, 212, 0.07);
+    }
+
+    .feat-icon-ring--teal svg { color: var(--teal); }
+
+    .feat-horiz-divider {
+      width: 1px;
+      background: var(--gray-200);
+      flex-shrink: 0;
+    }
+
+    /* ---- Card 6 Timeline (4 stages) ---- */
+    .feat-timeline {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      padding: 36px 40px;
+      gap: 0;
+    }
+
+    .feat-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    /* Time label above the dot */
+    .feat-step-time {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 16px;
+      height: 16px;
+      white-space: nowrap;
+    }
+
+    /* 12px dot on the timeline line */
+    .feat-step-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid var(--white);
+      flex-shrink: 0;
+    }
+
+    .feat-step-dot--blue {
+      background: #2563EB;
+      box-shadow: 0 0 0 1px #2563EB, 0 0 0 4px rgba(37, 99, 235, 0.2);
+    }
+
+    .feat-step-dot--midblue {
+      background: #0891B2;
+      box-shadow: 0 0 0 1px #0891B2, 0 0 0 4px rgba(8, 145, 178, 0.2);
+    }
+
+    .feat-step-dot--teal {
+      background: #06B6D4;
+      box-shadow: 0 0 0 1px #06B6D4, 0 0 0 4px rgba(6, 182, 212, 0.2);
+    }
+
+    .feat-step-dot--green {
+      background: #22C55E;
+      box-shadow: 0 0 0 1px #22C55E, 0 0 0 4px rgba(34, 197, 94, 0.2);
+    }
+
+    .feat-step-dot--pulse {
+      animation: step-pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes step-pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 1px #22C55E, 0 0 0 4px rgba(34, 197, 94, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 1px #22C55E, 0 0 0 9px rgba(34, 197, 94, 0);
+      }
+    }
+
+    /* Connector line between steps
+       margin-top = time label (16px) + gap (8px) + half dot (6px) - half line (1px) = 29px */
+    .feat-step-connector {
+      flex: 1;
+      height: 2px;
+      margin-top: 29px;
+      flex-shrink: 1;
+      min-width: 8px;
+      border-radius: 2px;
+    }
+
+    .feat-step-connector--1 { background: linear-gradient(90deg, #2563EB, #0891B2); }
+    .feat-step-connector--2 { background: linear-gradient(90deg, #0891B2, #06B6D4); }
+    .feat-step-connector--3 { background: linear-gradient(90deg, #06B6D4, #22C55E); }
+
+    /* Content below the dot */
+    .feat-step-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .feat-step-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .feat-step-desc {
+      font-size: 11.5px;
+      color: var(--gray-500);
+      text-align: center;
+      line-height: 1.45;
+      max-width: 110px;
     }
 
     /* ========================================================
@@ -1837,13 +2075,21 @@
       .feat-card--2,
       .feat-card--3,
       .feat-card--4,
-      .feat-card--5 { grid-column: span 6; }
+      .feat-card--5,
+      .feat-card--6 { grid-column: span 6; }
 
       .feat-card--4 .feat-body,
       .feat-card--5 .feat-body { grid-template-columns: 1fr; }
 
       .feat-split-right { display: none; }
       .feat-split-left { gap: 24px; }
+
+      .feat-body--horizontal { flex-direction: column; }
+      .feat-horiz-left { max-width: none; padding: 28px 24px 20px; min-width: 0; }
+      .feat-horiz-divider { width: 100%; height: 1px; }
+      .feat-timeline { padding: 24px 16px; overflow-x: auto; justify-content: flex-start; gap: 0; }
+      .feat-step-desc { max-width: 80px; }
+      .feat-step-title { white-space: normal; max-width: 80px; font-size: 12px; }
 
       /* Testimonials */
       .animated-testimonials {
@@ -2110,7 +2356,7 @@
       <div class="section-header">
         <span class="section-label animate-on-scroll">How It Works</span>
         <h2 class="section-headline animate-on-scroll delay-1" id="hiw-headline">
-          Live in hours, not weeks
+          Live in days, not months.
         </h2>
         <p class="section-subtitle centered animate-on-scroll delay-2">
           We handle everything. You don't configure software or manage AI. You just stop missing calls.
@@ -2247,24 +2493,30 @@
 
       <div class="feat-grid">
 
-        <!-- Card 1: 98% answer rate — big stat -->
+        <!-- Card 1: 24/7 Availability — big stat oval -->
         <article class="feat-card feat-card--1 animate-on-scroll delay-1">
           <div class="feat-body">
             <div class="feat-stat-ring">
               <svg class="feat-stat-oval" viewBox="0 0 254 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M112.891 97.7022C140.366 97.0802 171.004 94.6715 201.087 87.5116C210.43 85.2881 219.615 82.6412 228.284 78.2473C232.198 76.3179 235.905 73.9942 239.348 71.3124C241.85 69.2557 243.954 66.7571 245.555 63.9408C249.34 57.3235 248.281 50.5341 242.498 45.6109C239.033 42.7237 235.228 40.2703 231.169 38.3054C219.443 32.7209 207.141 28.4382 194.482 25.534C184.013 23.1927 173.358 21.7755 162.64 21.2989C161.376 21.3512 160.113 21.181 158.908 20.796C158.034 20.399 156.857 19.1682 156.962 18.4535C157.115 17.8927 157.381 17.3689 157.743 16.9139C158.104 16.4588 158.555 16.0821 159.067 15.8066C160.14 15.4683 161.274 15.3733 162.389 15.5286C179.805 15.3566 196.626 18.8373 212.998 24.462C220.978 27.2494 228.798 30.4747 236.423 34.1232C240.476 36.1159 244.202 38.7131 247.474 41.8258C254.342 48.2578 255.745 56.9397 251.841 65.4892C249.793 69.8582 246.736 73.6777 242.921 76.6327C236.224 82.0192 228.522 85.4602 220.502 88.2924C205.017 93.7847 188.964 96.9081 172.738 99.2109C153.442 101.949 133.993 103.478 114.506 103.79C91.1468 104.161 67.9334 102.97 45.1169 97.5831C36.0094 95.5616 27.2626 92.1655 19.1771 87.5116C13.839 84.5746 9.1557 80.5802 5.41318 75.7725C-0.54238 67.7259 -1.13794 59.1763 3.25594 50.2827C5.82447 45.3918 9.29572 41.0315 13.4863 37.4319C24.2989 27.5721 37.0438 20.9681 50.5431 15.7272C68.1451 8.8849 86.4883 5.1395 105.175 2.83669C129.045 0.0992292 153.151 0.134761 177.013 2.94256C197.672 5.23215 218.04 9.01724 237.588 16.3889C240.089 17.3418 242.498 18.5197 244.933 19.6446C246.627 20.4387 247.725 21.6695 246.997 23.615C246.455 25.1105 244.814 25.5605 242.63 24.5811C230.322 18.9961 217.233 16.1904 204.117 13.4376C188.761 10.3438 173.2 8.36665 157.558 7.52174C129.914 5.70776 102.154 8.06792 75.2124 14.5228C60.6177 17.8788 46.5758 23.2977 33.5102 30.6161C26.6595 34.3329 20.4123 39.0673 14.9818 44.658C12.9433 46.8071 11.1336 49.1622 9.58207 51.6855C4.87056 59.5336 5.61172 67.2494 11.9246 73.7608C15.2064 77.0494 18.8775 79.925 22.8564 82.3236C31.6176 87.7101 41.3848 90.5291 51.3902 92.5804C70.6068 96.5773 90.0219 97.7419 112.891 97.7022Z" fill="currentColor"/>
               </svg>
-              <span class="feat-stat-num">98%</span>
+              <span class="feat-stat-num feat-stat-num--sm">24/7</span>
             </div>
-            <h3>Answer Rate</h3>
+            <div class="feat-stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 7v5l3 3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>24/7 Availability</h3>
+            <p class="feat-card--1-desc">Your AI agent never sleeps, never takes a break, and never puts a guest on hold. Every call answered within 2 rings — day or night.</p>
           </div>
         </article>
 
-        <!-- Card 2: 30+ Languages — circle visual -->
+        <!-- Card 2: 30+ Languages — globe circle -->
         <article class="feat-card feat-card--2 animate-on-scroll delay-2">
           <div class="feat-body">
             <div class="feat-circle-outer">
-              <!-- Globe icon -->
               <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"/>
                 <path d="M3 12h18"/>
@@ -2274,88 +2526,37 @@
             </div>
             <div class="feat-card-text">
               <h3>30+ Languages</h3>
-              <p>Guests speak in their native language. German, French, Italian, Spanish, Japanese — answered fluently.</p>
+              <p>Guests speak in their native language and the AI responds fluently. Automatic detection — no phone menus, no transfers, no waiting.</p>
             </div>
           </div>
         </article>
 
-        <!-- Card 3: Live Analytics — chart -->
+        <!-- Card 3: Handles Reservations — calendar circle -->
         <article class="feat-card feat-card--3 animate-on-scroll delay-3">
           <div class="feat-body">
-            <div class="feat-chart-area">
-              <svg width="100%" viewBox="0 0 386 123" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect width="386" height="123" rx="10"/>
-                <g clip-path="url(#clip_cap3)">
-                  <!-- dashboard header row -->
-                  <circle cx="29" cy="29" r="15" fill="#94a3b8"/>
-                  <path d="M29 23V35M35 29L29 35L23 29" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <text x="55" y="34" font-family="system-ui,sans-serif" font-size="10" fill="#334155">Call report · last 7 days</text>
-                  <text x="290" y="22" font-family="system-ui,sans-serif" font-size="9" fill="#64748b">+12% this week</text>
-                  <text x="290" y="34" font-family="system-ui,sans-serif" font-size="9" fill="#2563EB" font-weight="600">↑ 284 calls</text>
-                </g>
-                <!-- area fill -->
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M3 123C3 123 14.3298 94.153 35.1282 88.0957C55.9266 82.0384 65.9333 80.5508 65.9333 80.5508C65.9333 80.5508 80.699 80.5508 92.1777 80.5508C103.656 80.5508 100.887 63.5348 109.06 63.5348C117.233 63.5348 117.217 91.9728 124.78 91.9728C132.343 91.9728 142.264 78.03 153.831 80.5508C165.398 83.0716 186.825 91.9728 193.761 91.9728C200.697 91.9728 206.296 63.5348 214.07 63.5348C221.844 63.5348 238.653 93.7771 244.234 91.9728C249.814 90.1684 258.8 60 266.19 60C272.075 60 284.1 88.057 286.678 88.0957C294.762 88.2171 300.192 72.9284 305.423 72.9284C312.323 72.9284 323.377 65.2437 335.553 63.5348C347.729 61.8259 348.218 82.07 363.639 80.5508C367.875 80.1335 372.949 82.2017 376.437 87.1008C379.446 91.3274 381.054 97.4325 382.521 104.647C383.479 109.364 382.521 123 382.521 123" fill="url(#grad_cap3)"/>
-                <!-- line -->
-                <path d="M3 121.077C3 121.077 15.3041 93.6691 36.0195 87.756C56.7349 81.8429 66.6632 80.9723 66.6632 80.9723C66.6632 80.9723 80.0327 80.9723 91.4656 80.9723C102.898 80.9723 100.415 64.2824 108.556 64.2824C116.696 64.2824 117.693 92.1332 125.226 92.1332C132.759 92.1332 142.07 78.5115 153.591 80.9723C165.113 83.433 186.092 92.1332 193 92.1332C199.908 92.1332 205.274 64.2824 213.017 64.2824C220.76 64.2824 237.832 93.8946 243.39 92.1332C248.948 90.3718 257.923 60.5 265.284 60.5C271.145 60.5 283.204 87.7182 285.772 87.756C293.823 87.8746 299.2 73.0802 304.411 73.0802C311.283 73.0802 321.425 65.9506 333.552 64.2824C345.68 62.6141 346.91 82.4553 362.27 80.9723C377.629 79.4892 383 106.605 383 106.605" stroke="#2563EB" stroke-width="3"/>
-                <defs>
-                  <linearGradient id="grad_cap3" x1="3" y1="60" x2="3" y2="123" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="rgba(37,99,235,0.15)"/>
-                    <stop offset="1" stop-color="transparent" stop-opacity="0.1"/>
-                  </linearGradient>
-                  <clipPath id="clip_cap3">
-                    <rect width="358" height="30" fill="white" transform="translate(14 14)"/>
-                  </clipPath>
-                </defs>
+            <div class="feat-circle-outer">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+                <circle cx="8" cy="15" r="1" fill="#94a3b8"/>
+                <circle cx="12" cy="15" r="1" fill="#94a3b8"/>
+                <circle cx="16" cy="15" r="1" fill="#94a3b8"/>
               </svg>
             </div>
             <div class="feat-card-text">
-              <h3>Call Reports</h3>
-              <p>After every call, get a full report — transcript, outcome, and whether a booking was captured.</p>
+              <h3>Handles Reservations</h3>
+              <p>Not just message-taking. Your AI checks real-time availability, confirms bookings, and sends details to guests and your team automatically.</p>
             </div>
           </div>
         </article>
 
-        <!-- Card 4: Zero Missed Calls — shield + waveform -->
+        <!-- Card 4: Smart Handoff — users icon + avatar list -->
         <article class="feat-card feat-card--4 animate-on-scroll delay-1">
           <div class="feat-body">
             <div class="feat-split-left">
               <div class="feat-icon-ring">
-                <!-- Shield icon -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-              </div>
-              <div>
-                <h3>Zero Missed Calls</h3>
-                <p>Every call answered in under 2 rings, 24/7. No hold music. No voicemail.</p>
-              </div>
-            </div>
-            <div class="feat-split-right">
-              <div class="feat-win-dots">
-                <span class="feat-win-dot"></span>
-                <span class="feat-win-dot"></span>
-                <span class="feat-win-dot"></span>
-              </div>
-              <svg width="100%" viewBox="0 0 366 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M0 200V155L2 157L4 151L6 162L9 153L11 159L14 165V130L17 127V119L18 117V125V130L20 136L22 148H25V133L27 127L29 122V116L32 120V101L35 102V93L37 91L38 100L39 96L41 93V103L43 108L46 119V112L48 104L50 100L52 109L55 113V104V100L58 104V97L61 86L63 77V66L65 72V80L69 63L71 56L73 61L76 63V72L77 77L79 97L80 92L82 96L85 88L87 84L89 92L91 98V104L92 109L95 116V107L97 96L99 92V109L101 112L104 116L106 109L108 104L110 116V123L113 127L115 119L117 116L118 123L120 127L122 133L124 128L126 123L129 120L131 123V128L133 125V133L135 133L136 138L138 130V120L140 122L143 131L145 121L146 119L148 120L150 120L152 115L155 117L157 115L158 109L160 109V109L162 115L164 116L165 112L166 109L168 109L170 115V117L172 115L175 109L177 113V115L178 115V91V82L181 73L183 67L184 63V79V85L186 80L188 70V79H191V91L193 104L195 80L197 98V108L200 106L202 117L204 104L205 98L207 98L208 91L210 93L213 88L214 100L217 98L219 103L221 95L222 89L225 80L226 91L228 62L230 70L235 7L233 62L235 71L238 24L238 62V70L240 80L241 61L242 78L245 82L246 89L247 65L248 23L251 1L249 61L250 67L254 26L249 119L251 109L253 117V99L256 84L258 99L259 107L260 109L262 117L263 102L265 109L266 99L268 105L269 85L270 94L272 89L273 101L274 82L275 83L276 90V84L278 66L279 78L281 57L282 57L283 56L284 61V75L286 88L288 98L290 88L292 87L294 95L295 84L296 95L298 99L299 96L300 85L301 66L302 79L303 58L304 79V86L307 84L309 99V83L311 98V107L313 107L314 109L316 117L317 102L319 109L320 99L322 105L323 85L324 94L327 83L328 82V91V84L330 66L332 79L333 74L335 53L336 48L337 57L339 61V75L341 88L344 98L346 96L348 88L349 87L351 95L352 84L353 95L354 99L356 96L357 85L358 66L359 80L360 58L361 80V88L364 83L366 92V200H0Z" fill="url(#grad_cap4)"/>
-                <path d="M1 154L4 146V158L7 148L9 158L10 161V130L13 127V119L15 109V124V130L17 135L18 148V133L20 127L21 122V112L24 117V99L26 101V94L28 91L30 96V107L32 104V98L34 87L36 77V67L38 73V80L41 63L43 57L44 62L47 63V72L49 77L50 97L52 91L53 96L56 88L58 84L60 92L61 98V104L63 109L65 116V107L67 96L68 92V109L70 112L73 116L75 109L77 104L78 116V123L81 127L83 119L85 116L86 123L88 127L89 133L91 127L93 123L95 120L97 123V128L99 124V132L100 132L102 138L104 130V120L106 123L109 131L110 121L111 119L113 120L115 120L116 115L119 117L120 115L121 109L123 109V109L125 115L127 116L129 112L130 109L131 109L132 115V117L134 115L137 109L138 113V115L139 115V91V82L142 73L143 67L144 63V79V85L146 80L148 70V79H151V91L153 104L155 80L157 98V108L160 106L162 117L163 104L165 98L166 98L167 91L169 93L172 88L173 100L176 98L178 103L179 95L181 89L183 80L184 91L186 62L188 70L193 7L191 62L193 71L196 24L196 62V70L198 80L200 61L201 78L203 82L205 89L206 65L207 23L209 1L208 61L209 67L213 26L208 119L210 109L212 117V99L215 84L216 99L218 107L219 109L221 117L222 102L223 109L225 99L226 105L228 85L229 94L230 89L231 101L233 82L234 83L235 90V84L236 66L238 78L239 57L240 57L241 56L242 61V75L244 88L245 98L247 88L249 87L250 95L252 84L253 95L254 99L255 96L257 85L258 66L259 80L260 58L261 80V86L263 84L265 99V83L267 98V107L268 107L269 109L271 117L272 102L273 109L275 99L276 105L278 85L279 94L280 83L281 82V91V84L283 66L284 79L285 74L287 53L288 48L289 57L290 61V75L291 88L293 98L296 93L298 88L299 87L301 95L302 84L303 95L304 99L305 96L307 85L308 66L309 80L310 58L311 80V88L313 83L315 92" stroke="#2563EB" stroke-width="2"/>
-                <defs>
-                  <linearGradient id="grad_cap4" x1="1" y1="1" x2="1" y2="200" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="rgba(37,99,235,0.15)"/>
-                    <stop offset="1" stop-color="transparent" stop-opacity="0.01"/>
-                  </linearGradient>
-                </defs>
-              </svg>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 5: Instant Handoff — users + avatars -->
-        <article class="feat-card feat-card--5 animate-on-scroll delay-2">
-          <div class="feat-body">
-            <div class="feat-split-left">
-              <div class="feat-icon-ring">
-                <!-- Users icon -->
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                   <circle cx="9" cy="7" r="4"/>
@@ -2363,8 +2564,8 @@
                 </svg>
               </div>
               <div>
-                <h3>Instant Handoff</h3>
-                <p>Complex requests or VIP guests are transferred to your staff immediately, with full context.</p>
+                <h3>Smart Handoff</h3>
+                <p>Complex requests or VIP guests get transferred to your staff instantly. The AI knows when to step back — you set the rules.</p>
               </div>
             </div>
             <div class="feat-split-right feat-split-right--list">
@@ -2382,6 +2583,110 @@
                   <div class="feat-av" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);color:#db2777;">AT</div>
                 </div>
               </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5: Full Transparency — chart icon + metrics panel -->
+        <article class="feat-card feat-card--5 animate-on-scroll delay-2">
+          <div class="feat-body">
+            <div class="feat-split-left">
+              <div class="feat-icon-ring">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="M3 3v18h18"/>
+                  <path d="M18 9l-5 5-2-2-4 4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Full Transparency</h3>
+                <p>See every call, read every transcript, track every outcome. Know exactly which bookings your AI captured and where it handed off to your team.</p>
+              </div>
+            </div>
+            <div class="feat-split-right feat-split-right--metrics">
+              <div class="feat-metrics-grid">
+                <div class="feat-metric-item">
+                  <span class="feat-metric-val">284</span>
+                  <span class="feat-metric-lbl">Calls this week</span>
+                </div>
+                <div class="feat-metric-item">
+                  <span class="feat-metric-val">97%</span>
+                  <span class="feat-metric-lbl">Handled by AI</span>
+                </div>
+                <div class="feat-metric-item feat-metric-item--full">
+                  <span class="feat-metric-val feat-metric-val--green">€8,400</span>
+                  <span class="feat-metric-lbl">Bookings captured this week</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6: Live in 48 Hours — full-width horizontal with 4-stage timeline -->
+        <article class="feat-card feat-card--6 animate-on-scroll delay-3">
+          <div class="feat-body feat-body--horizontal">
+            <div class="feat-horiz-left">
+              <div class="feat-icon-ring feat-icon-ring--teal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Live in 48 Hours</h3>
+                <p>From first call to live agent in under 48 hours. No hardware, no IT changes. You spend 30 minutes on onboarding — we handle everything else.</p>
+              </div>
+            </div>
+            <div class="feat-horiz-divider"></div>
+            <div class="feat-timeline">
+
+              <!-- Stage 1 -->
+              <div class="feat-step">
+                <span class="feat-step-time">Hour 1</span>
+                <div class="feat-step-dot feat-step-dot--blue"></div>
+                <div class="feat-step-content">
+                  <strong class="feat-step-title">Onboarding call</strong>
+                  <span class="feat-step-desc">We learn your hotel, rooms, services, pricing, and tone</span>
+                </div>
+              </div>
+
+              <div class="feat-step-connector feat-step-connector--1"></div>
+
+              <!-- Stage 2 -->
+              <div class="feat-step">
+                <span class="feat-step-time">Hour 2–6</span>
+                <div class="feat-step-dot feat-step-dot--midblue"></div>
+                <div class="feat-step-content">
+                  <strong class="feat-step-title">We build your AI</strong>
+                  <span class="feat-step-desc">Custom agent trained on your property and brand</span>
+                </div>
+              </div>
+
+              <div class="feat-step-connector feat-step-connector--2"></div>
+
+              <!-- Stage 3 -->
+              <div class="feat-step">
+                <span class="feat-step-time">Hour 6–24</span>
+                <div class="feat-step-dot feat-step-dot--teal"></div>
+                <div class="feat-step-content">
+                  <strong class="feat-step-title">Rigorous testing</strong>
+                  <span class="feat-step-desc">Dozens of test calls in every language and edge case</span>
+                </div>
+              </div>
+
+              <div class="feat-step-connector feat-step-connector--3"></div>
+
+              <!-- Stage 4 — green pulse dot signals "live" -->
+              <div class="feat-step">
+                <span class="feat-step-time">Hour 24–48</span>
+                <div class="feat-step-dot feat-step-dot--green feat-step-dot--pulse"></div>
+                <div class="feat-step-content">
+                  <strong class="feat-step-title">You test &amp; go live</strong>
+                  <span class="feat-step-desc">Try it yourself, request adjustments, we fine-tune and launch</span>
+                </div>
+              </div>
+
             </div>
           </div>
         </article>
