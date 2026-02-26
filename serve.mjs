@@ -25,8 +25,17 @@ const server = createServer((req, res) => {
   let urlPath = decodeURIComponent(req.url.split('?')[0]);
   let filePath = join(__dirname, urlPath === '/' ? 'index.html' : urlPath);
 
+  // Clean URL support: /healthcare → healthcare.html → healthcare/index.html
   if (!existsSync(filePath)) {
-    filePath = join(__dirname, 'index.html');
+    const htmlPath = filePath + '.html';
+    const dirIndex = join(filePath, 'index.html');
+    if (existsSync(htmlPath)) {
+      filePath = htmlPath;
+    } else if (existsSync(dirIndex)) {
+      filePath = dirIndex;
+    } else {
+      filePath = join(__dirname, 'index.html');
+    }
   }
 
   const ext = extname(filePath);
