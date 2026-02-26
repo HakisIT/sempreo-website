@@ -23,7 +23,15 @@ const mimeTypes = {
 
 const server = createServer((req, res) => {
   let urlPath = decodeURIComponent(req.url.split('?')[0]);
-  let filePath = join(__dirname, urlPath === '/' ? 'index.html' : urlPath);
+
+  // Redirect root to /hotels
+  if (urlPath === '/') {
+    res.writeHead(301, { Location: '/hotels' });
+    res.end();
+    return;
+  }
+
+  let filePath = join(__dirname, urlPath);
 
   // Clean URL support: /healthcare → healthcare.html → healthcare/index.html
   if (!existsSync(filePath)) {
@@ -34,7 +42,9 @@ const server = createServer((req, res) => {
     } else if (existsSync(dirIndex)) {
       filePath = dirIndex;
     } else {
-      filePath = join(__dirname, 'index.html');
+      res.writeHead(404);
+      res.end('Not found');
+      return;
     }
   }
 
